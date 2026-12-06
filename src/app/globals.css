@@ -460,3 +460,33 @@ body {
     text-decoration: none !important;
   }
 }
+
+/* Mobile rendering and scrolling performance */
+@media (max-width: 767px) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  body {
+    text-rendering: auto;
+  }
+
+  .app-main-scroll {
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-y: contain;
+    contain: layout style;
+  }
+
+  /* Blur filters are expensive to composite on lower-powered mobile GPUs. */
+  .glass-panel,
+  .surface-card,
+  .soft-panel {
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+
+  .glass-panel {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.06);
+  }
+}
+
