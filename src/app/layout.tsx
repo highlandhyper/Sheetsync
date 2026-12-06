@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from 'next';
-import { Inter, Roboto_Mono, Poppins } from 'next/font/google';
+import { Inter, Roboto_Mono } from 'next/font/google';
 import './globals.css';
 import { Providers } from './providers';
 
@@ -13,13 +13,6 @@ const robotoMono = Roboto_Mono({
   variable: '--font-roboto-mono',
   subsets: ['latin'],
   display: 'swap',
-});
-
-const poppins = Poppins({
-  variable: '--font-poppins',
-  subsets: ['latin'],
-  display: 'swap',
-  weight: ['400', '500', '600', '700', '800'],
 });
 
 export const viewport: Viewport = {
@@ -60,50 +53,39 @@ export default function RootLayout({
         <script
           dangerouslySetInnerHTML={{
             __html: `
-              // Aggressive Recovery Engine: Automatically handles ChunkLoadErrors and Asset Mismatches
+              // Recover from stale deployment chunks without repeatedly clearing all offline data.
               (function() {
+                var recoveryKey = 'last_chunk_recovery';
                 function recover() {
-                  const lastReload = sessionStorage.getItem('last_chunk_recovery');
-                  const now = Date.now();
-                  
-                  // Limit recovery to once per 10 seconds to prevent loops
-                  if (!lastReload || (now - parseInt(lastReload)) > 10000) {
-                    sessionStorage.setItem('last_chunk_recovery', now.toString());
-                    console.warn('SheetSync: Version mismatch detected. Performing hard recovery...');
-                    
-                    if ('caches' in window) {
-                      caches.keys().then(names => {
-                        for (let name of names) caches.delete(name);
-                      });
-                    }
-                    window.location.reload(true);
+                  try {
+                    var lastReload = Number(sessionStorage.getItem(recoveryKey) || 0);
+                    var now = Date.now();
+                    if (now - lastReload < 10000) return;
+                    sessionStorage.setItem(recoveryKey, String(now));
+                    window.location.reload();
+                  } catch (_) {
+                    window.location.reload();
                   }
                 }
 
-                window.addEventListener('error', function(e) {
-                  const message = e.message || "";
-                  const isChunkError = /Loading chunk [\\d]+ failed/i.test(message) || 
-                                     /ChunkLoadError/i.test(message);
-                  
-                  if (isChunkError) recover();
+                window.addEventListener('error', function(event) {
+                  var message = event && event.message || '';
+                  if (/Loading chunk [0-9]+ failed|ChunkLoadError/i.test(message)) recover();
                 }, true);
 
-                window.addEventListener('unhandledrejection', function(e) {
-                  const message = (e.reason && e.reason.message) || "";
-                  const isChunkError = /Loading chunk [\\d]+ failed/i.test(message) || 
-                                     /ChunkLoadError/i.test(message);
-                  
-                  if (isChunkError) recover();
+                window.addEventListener('unhandledrejection', function(event) {
+                  var reason = event && event.reason;
+                  var message = reason && reason.message || '';
+                  if (/Loading chunk [0-9]+ failed|ChunkLoadError/i.test(message)) recover();
                 });
               })();
 
               if ('serviceWorker' in navigator) {
                 window.addEventListener('load', function() {
-                  navigator.serviceWorker.register('/sw.js').then(function(reg) {
-                    console.log('SheetSync: Offline Service Active');
-                    reg.update();
-                  }).catch(function(err) {
-                    console.error('SheetSync: SW Error', err);
+                  navigator.serviceWorker.register('/sw.js').then(function(registration) {
+                    registration.update();
+                  }).catch(function(error) {
+                    console.error('SheetSync: SW Error', error);
                   });
                 });
               }
@@ -111,10 +93,8 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.variable} ${robotoMono.variable} ${poppins.variable} font-sans antialiased`} suppressHydrationWarning>
-        <Providers>
-          {children}
-        </Providers>
+      <body className={`${inter.variable} ${robotoMono.variable} font-sans antialiased`} suppressHydrationWarning>
+        <Providers>{children}</Providers>
       </body>
     </html>
   );
