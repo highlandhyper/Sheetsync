@@ -70,13 +70,13 @@ export default function RootLayout({
 
                 window.addEventListener('error', function(event) {
                   var message = event && event.message || '';
-                  if (/Loading chunk [\\d]+ failed|ChunkLoadError/i.test(message)) recover();
+                  if (/Loading chunk [0-9]+ failed|ChunkLoadError/i.test(message)) recover();
                 }, true);
 
                 window.addEventListener('unhandledrejection', function(event) {
                   var reason = event && event.reason;
                   var message = reason && reason.message || '';
-                  if (/Loading chunk [\\d]+ failed|ChunkLoadError/i.test(message)) recover();
+                  if (/Loading chunk [0-9]+ failed|ChunkLoadError/i.test(message)) recover();
                 });
               })();
 
