@@ -123,12 +123,12 @@ export default function InventoryPage() {
               Inventory Overview
             </h1>
 
-            <p className="mt-0.5 max-w-2xl text-[9px] font-medium leading-4 text-muted-foreground sm:text-[10px]">
+            <p className="mt-0.5 max-w-2xl text-xs font-medium leading-5 text-muted-foreground">
               Search, filter, review, and manage active inventory records.
             </p>
           </div>
 
-          <div className="hidden shrink-0 items-center gap-1.5 rounded-lg border border-border/60 bg-background px-2.5 py-1.5 text-[8px] font-semibold text-muted-foreground sm:flex">
+          <div className="hidden shrink-0 items-center gap-1.5 rounded-lg border border-border/60 bg-background px-2.5 py-1.5 text-[10px] font-semibold text-muted-foreground sm:flex">
             <ShieldCheck className="h-3 w-3 text-emerald-500" />
             Live registry
           </div>
