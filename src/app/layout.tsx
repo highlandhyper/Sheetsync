@@ -18,8 +18,6 @@ const robotoMono = Roboto_Mono({
 export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   themeColor: '#29abe2',
 };
 
