@@ -42,7 +42,8 @@ export function BottomNav() {
         <Link
           href={href}
           aria-label={label}
-          className="relative flex flex-1 items-center justify-center"
+          aria-current={active ? "page" : undefined}
+          className="relative flex min-h-11 flex-1 items-center justify-center touch-manipulation"
         >
           <div className="absolute -top-5 flex flex-col items-center">
             <div
@@ -71,7 +72,8 @@ export function BottomNav() {
       <Link
         href={href}
         aria-label={label}
-        className="flex h-full flex-1 items-center justify-center active:scale-95"
+        aria-current={active ? "page" : undefined}
+        className="flex h-full min-h-11 flex-1 items-center justify-center touch-manipulation active:scale-95"
       >
         <div className="flex h-full w-full flex-col items-center justify-center gap-1">
           <div
@@ -90,7 +92,7 @@ export function BottomNav() {
 
           <span
             className={cn(
-              'text-[10px] font-medium leading-none',
+              'text-[11px] font-medium leading-none',
               active ? 'text-primary' : 'text-muted-foreground/65',
             )}
           >
@@ -123,7 +125,7 @@ export function BottomNav() {
             active={
               isAdmin
                 ? pathname === '/dashboard'
-                : pathname === '/expiry-watch'
+                : pathname.startsWith('/expiry-watch')
             }
           />
 

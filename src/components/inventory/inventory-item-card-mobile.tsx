@@ -194,14 +194,14 @@ function InventoryItemCardMobileComponent({
               {individualItemCount && individualItemCount > 1 && (
                 <Badge
                   variant="secondary"
-                  className="max-w-[66px] shrink-0 truncate rounded-lg border-0 bg-muted px-2 py-0.5 text-[8px] font-semibold"
+                  className="max-w-[66px] shrink-0 truncate rounded-lg border-0 bg-muted px-2 py-0.5 text-[10px] font-semibold"
                 >
                   {individualItemCount} logs
                 </Badge>
               )}
             </div>
 
-            <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[9px] text-muted-foreground">
+            <div className="mt-1 flex min-w-0 items-center gap-1.5 text-[10px] text-muted-foreground">
               <Barcode className="h-3 w-3 shrink-0" />
               <span className="truncate font-mono">{item.barcode}</span>
             </div>
@@ -213,7 +213,7 @@ function InventoryItemCardMobileComponent({
         {/* High-priority stats */}
         <div className="grid min-w-0 grid-cols-3 gap-1.5 max-[380px]:grid-cols-2">
           <div className="min-w-0 rounded-xl bg-muted/35 px-2.5 py-2 max-[360px]:px-2">
-            <div className="flex items-center gap-1 text-[8px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+            <div className="flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
               <Hash className="h-3 w-3 shrink-0" />
               Qty
             </div>
@@ -232,7 +232,7 @@ function InventoryItemCardMobileComponent({
           >
             <div
               className={cn(
-                'flex items-center gap-1 text-[8px] font-semibold uppercase tracking-[0.08em]',
+                'flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em]',
                 isExpired && isValidExpiry
                   ? 'text-destructive'
                   : 'text-muted-foreground'
@@ -264,7 +264,7 @@ function InventoryItemCardMobileComponent({
           >
             <div
               className={cn(
-                'flex items-center gap-1 text-[8px] font-semibold uppercase tracking-[0.08em]',
+                'flex items-center gap-1 text-[10px] font-semibold uppercase tracking-[0.08em]',
                 item.itemType === 'Damage'
                   ? 'text-orange-600 dark:text-orange-400'
                   : 'text-primary'
@@ -293,10 +293,10 @@ function InventoryItemCardMobileComponent({
             <div className="flex min-w-0 items-start gap-1.5">
               <Building2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground/60" />
               <div className="min-w-0">
-                <span className="block text-[7px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                   Supplier
                 </span>
-                <p className="mt-0.5 truncate text-[9px] font-medium text-foreground">
+                <p className="mt-0.5 truncate text-[10px] font-medium text-foreground">
                   {item.supplierName || 'N/A'}
                 </p>
               </div>
@@ -306,10 +306,10 @@ function InventoryItemCardMobileComponent({
           <div className="flex min-w-0 items-start gap-1.5">
             <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground/60" />
             <div className="min-w-0">
-              <span className="block text-[7px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                 Location
               </span>
-              <p className="mt-0.5 truncate text-[9px] font-medium text-foreground">
+              <p className="mt-0.5 truncate text-[10px] font-medium text-foreground">
                 {item.location || 'N/A'}
               </p>
             </div>
@@ -318,10 +318,10 @@ function InventoryItemCardMobileComponent({
           <div className="flex min-w-0 items-start gap-1.5">
             <UserRound className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground/60" />
             <div className="min-w-0">
-              <span className="block text-[7px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                 Staff
               </span>
-              <p className="mt-0.5 truncate text-[9px] font-medium text-foreground">
+              <p className="mt-0.5 truncate text-[10px] font-medium text-foreground">
                 {item.staffName || 'N/A'}
               </p>
             </div>
@@ -330,10 +330,10 @@ function InventoryItemCardMobileComponent({
           <div className="flex min-w-0 items-start gap-1.5">
             <Clock3 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-muted-foreground/60" />
             <div className="min-w-0">
-              <span className="block text-[7px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
+              <span className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-muted-foreground">
                 Logged
               </span>
-              <p className="mt-0.5 truncate text-[9px] tabular-nums text-muted-foreground">
+              <p className="mt-0.5 truncate text-[10px] tabular-nums text-muted-foreground">
                 {formattedTimestamp}
               </p>
             </div>
@@ -349,16 +349,16 @@ function InventoryItemCardMobileComponent({
 
             <div className="grid min-w-0 flex-1 grid-cols-2 gap-2">
               <div className="min-w-0">
-                <span className="block text-[7px] font-semibold uppercase tracking-[0.08em] text-primary/70">
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-primary/70">
                   Unit cost
                 </span>
-                <p className="mt-0.5 truncate text-[9px] font-semibold tabular-nums text-foreground">
+                <p className="mt-0.5 truncate text-[10px] font-semibold tabular-nums text-foreground">
                   QAR {costPrice.toFixed(2)}
                 </p>
               </div>
 
               <div className="min-w-0 text-right">
-                <span className="block text-[7px] font-semibold uppercase tracking-[0.08em] text-primary/70">
+                <span className="block text-[10px] font-semibold uppercase tracking-[0.08em] text-primary/70">
                   Total value
                 </span>
                 <p className="mt-0.5 truncate text-[10px] font-bold tabular-nums text-primary">
@@ -378,7 +378,7 @@ function InventoryItemCardMobileComponent({
                 variant="secondary"
                 size="sm"
                 onClick={onDetails}
-                className="h-9 rounded-lg px-2 text-[9px] font-semibold shadow-none"
+                className="h-9 rounded-lg px-2 text-[10px] font-semibold shadow-none"
               >
                 <Eye className="mr-1 h-3.5 w-3.5" />
                 Details
@@ -389,7 +389,7 @@ function InventoryItemCardMobileComponent({
                   variant="secondary"
                   size="sm"
                   onClick={onEdit}
-                  className="h-9 rounded-lg px-2 text-[9px] font-semibold shadow-none"
+                  className="h-9 rounded-lg px-2 text-[10px] font-semibold shadow-none"
                 >
                   <Pencil className="mr-1 h-3.5 w-3.5" />
                   Edit
@@ -403,7 +403,7 @@ function InventoryItemCardMobileComponent({
                   variant="ghost"
                   size="sm"
                   onClick={onViewImage}
-                  className="h-9 rounded-lg px-2 text-[9px] font-semibold"
+                  className="h-9 rounded-lg px-2 text-[10px] font-semibold"
                 >
                   <ImageIcon className="mr-1 h-3.5 w-3.5" />
                   Image
@@ -445,7 +445,7 @@ function InventoryItemCardMobileComponent({
                 variant="secondary"
                 size="sm"
                 onClick={onDetails}
-                className="h-9 min-w-0 rounded-lg px-3 text-[9px] font-semibold shadow-none"
+                className="h-9 min-w-0 rounded-lg px-3 text-[10px] font-semibold shadow-none"
               >
                 <Eye className="mr-1.5 h-3.5 w-3.5 shrink-0" />
                 <span className="truncate">
